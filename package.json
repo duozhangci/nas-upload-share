@@ -1,0 +1,19 @@
+{
+  "name": "nas-upload-share",
+  "version": "1.0.0",
+  "description": "NAS文件上传分享系统 - 支持拖拽上传、文件夹管理、外部分享链接",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "cookie-parser": "^1.4.6"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "license": "MIT"
+}
