@@ -60,6 +60,35 @@ docker run -d -p 3000:3000 \
 
 分享链接无需认证可直接访问
 
+## 飞书网页应用部署
+
+本系统支持部署为飞书（Feishu）网页应用，可通过飞书工作台直接访问。
+
+### 部署方式
+
+1. **通过反向代理暴露公网**（如 nginx、Synology DSM 等）
+2. **飞书小程序配置**:
+   - 在飞书开放平台创建应用
+   - 配置「网页」类型应用
+   - 填入公网访问地址（如 `https://your-domain.com/upload/`）
+3. **注意**: 服务使用 HTTP Basic Auth，飞书验证URL时需绕过认证，建议将 `/upload/share/` 等分享端点排除认证
+
+### 飞书兼容配置示例（nginx）
+
+```nginx
+location /upload/ {
+    # 飞书验证路径放行
+    location ~ ^/upload/ping$ {
+        proxy_pass http://127.0.0.1:3000;
+        auth_basic off;
+    }
+    # 其他路径需要 Basic Auth
+    auth_basic "NAS Upload";
+    auth_basic_user_file /etc/nginx/.htpasswd;
+    proxy_pass http://127.0.0.1:3000;
+}
+```
+
 ## 项目结构
 
 ```
